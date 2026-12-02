@@ -119,32 +119,32 @@ resource "aws_db_parameter_group" "postgres16" {
 }
 
 resource "aws_db_instance" "postgres" {
-  identifier                      = "fms-postgres-${local.naming_suffix}"
-  allocated_storage               = var.environment == "prod" ? "60" : "70"
-  storage_type                    = var.environment == "prod" ? "gp2" : "gp2"
-  engine                          = "postgres"
-  engine_version                  = var.environment == "prod" ? "16.15" : "16.15"
-  instance_class                  = "db.m5.large"
-  enabled_cloudwatch_logs_exports = ["postgresql", "upgrade"]
-  db_name                         = var.database_name
-  port                            = var.port
-  username                        = random_string.username.result
-  password                        = random_string.password.result
-  backup_window                   = var.environment == "prod" ? "00:00-01:00" : "07:00-08:00"
-  maintenance_window              = var.environment == "prod" ? "tue:01:00-tue:02:00" : "mon:08:00-mon:09:00"
-  backup_retention_period         = 14
-  deletion_protection             = true
-  storage_encrypted               = true
-  multi_az                        = var.environment == "prod" ? "true" : "false"
-  skip_final_snapshot             = true
-  ca_cert_identifier              = var.environment == "prod" ? "rds-ca-rsa2048-g1" : "rds-ca-rsa2048-g1"
-  apply_immediately               = var.environment == "prod" ? "false" : "true"
-  monitoring_interval             = "60"
-  monitoring_role_arn             = var.rds_enhanced_monitoring_role
-  db_subnet_group_name            = aws_db_subnet_group.rds.id
-  vpc_security_group_ids          = [aws_security_group.fms_db.id]
-  parameter_group_name            = var.environment == "prod" ? aws_db_parameter_group.postgres16.name : aws_db_parameter_group.postgres16.name
-
+  identifier                            = "fms-postgres-${local.naming_suffix}"
+  allocated_storage                     = var.environment == "prod" ? "60" : "70"
+  storage_type                          = var.environment == "prod" ? "gp2" : "gp2"
+  engine                                = "postgres"
+  engine_version                        = var.environment == "prod" ? "16.15" : "16.15"
+  instance_class                        = "db.m5.large"
+  enabled_cloudwatch_logs_exports       = ["postgresql", "upgrade"]
+  db_name                               = var.database_name
+  port                                  = var.port
+  username                              = random_string.username.result
+  password                              = random_string.password.result
+  backup_window                         = var.environment == "prod" ? "00:00-01:00" : "07:00-08:00"
+  maintenance_window                    = var.environment == "prod" ? "tue:01:00-tue:02:00" : "mon:08:00-mon:09:00"
+  backup_retention_period               = 14
+  deletion_protection                   = true
+  storage_encrypted                     = true
+  multi_az                              = var.environment == "prod" ? "true" : "false"
+  skip_final_snapshot                   = true
+  ca_cert_identifier                    = var.environment == "prod" ? "rds-ca-rsa2048-g1" : "rds-ca-rsa2048-g1"
+  apply_immediately                     = var.environment == "prod" ? "false" : "true"
+  monitoring_interval                   = "60"
+  monitoring_role_arn                   = var.rds_enhanced_monitoring_role
+  db_subnet_group_name                  = aws_db_subnet_group.rds.id
+  vpc_security_group_ids                = [aws_security_group.fms_db.id]
+  parameter_group_name                  = var.environment == "prod" ? aws_db_parameter_group.postgres16.name : aws_db_parameter_group.postgres16.name
+  allow_major_version_upgrade           = true
   performance_insights_enabled          = true
   performance_insights_retention_period = "7"
 
